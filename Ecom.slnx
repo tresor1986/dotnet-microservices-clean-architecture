@@ -12,6 +12,12 @@
     <Project Path="Services/Catalog/Catalog.Core/Catalog.Core.csproj" />
     <Project Path="Services/Catalog/Catalog.Infrastructure/Catalog.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/Services/Discount/">
+    <Project Path="Services/Discount/Discount.API/Discount.API.csproj" Id="cf7f0fbe-d28b-40c9-8758-d5b7487c51ac" />
+    <Project Path="Services/Discount/Discount.Application/Discount.Application.csproj" Id="e170e3f7-44a7-456b-8b2d-8ddf771430f7" />
+    <Project Path="Services/Discount/Discount.Core/Discount.Core.csproj" Id="57dede39-394a-450d-8cea-f23031a70be1" />
+    <Project Path="Services/Discount/Discount.Infrastructure/Discount.Infrastructure.csproj" Id="28b08945-95fc-4574-8e18-db08c825da88" />
+  </Folder>
   <Project Path="docker-compose.dcproj">
     <Build />
   </Project>
