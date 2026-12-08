@@ -1,7 +1,11 @@
+using Basket.Application.GrpcService;
 using Basket.Application.Handlers;
+using Basket.Application.Settings;
 using Basket.Core.Repositories;
 using Basket.Infrastructure.Repositories;
 using Basket.Infrastructure.Settings;
+using Discount.Grpc.Protos;
+using Microsoft.Extensions.Options;
 using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -32,6 +36,21 @@ builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(assemblies
 builder.Services.Configure<CacheSettings>(
     builder.Configuration.GetSection("CacheSettings")
     );
+
+builder.Services.Configure<GrpcSettings>(
+    builder.Configuration.GetSection("GrpcSettings"));
+
+
+// Register gRPC client using IOptions
+builder.Services.AddGrpcClient<DiscountProtoService.DiscountProtoServiceClient>(
+    (sp, cfg) =>
+    {
+        var grpcSetting = sp.GetRequiredService<IOptions<GrpcSettings>>().Value;
+        cfg.Address = new Uri(grpcSetting.DiscountUrl);
+    });
+
+// Register gRPC service wrapper
+builder.Services.AddScoped<DiscountGrpcService>();
 
 //Redis cache configuration
 builder.Services.AddStackExchangeRedisCache(( options) =>

@@ -49,8 +49,10 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - "CacheSettings__ConnectionString=basketdb:6379"
+      - "GrpcSettings__DiscountUrl=http://discount:8080" 
     depends_on:
       - basketdb
+      - discount
     ports:
       - "8002:8080"
   

@@ -24,6 +24,24 @@ namespace Basket.Application.Mappers
             };
         }
 
+
+
+        public static ShoppingCartResponse ToShoppingCartResponse(this ShoppingCart shoppingCart)
+        {
+            return new ShoppingCartResponse
+            {
+                UserName = shoppingCart.UserName,
+                Items = shoppingCart.Items.Select(item => new ShoppingCartItemResponse
+                {
+                    Quantity = item.Quantity,
+                    ImageFile = item.ImageFile,
+                    Price = item.Price,
+                    ProductId = item.ProductId,
+                    ProductName = item.ProductName
+                }).ToList()
+            };
+        }
+
         // delegate based mapper
         public static ShoppingCartResponse ToResponseUsingDelegate(this ShoppingCart cart) => MapCart(cart);
         public static readonly Func<ShoppingCart, ShoppingCartResponse> MapCart =
@@ -41,20 +59,37 @@ namespace Basket.Application.Mappers
             };
 
 
-        public static ShoppingCart ToEntity(this CreateShoppingCartCommand command)
+
+        public static ShoppingCart ToShoppingCartEntity(this CreateShoppingCartCommand command)
         {
             return new ShoppingCart
             {
                 UserName = command.UserName,
                 Items = command.Items.Select(item => new ShoppingCartItem
                 {
-                    ProductId = item.ProductId,
-                    ProductName = item.ProductName,
-                    Price = item.Price,
                     Quantity = item.Quantity,
-                    ImageFile = item.ImageFile
+                    ImageFile = item.ImageFile,
+                    Price = item.Price,
+                    ProductId = item.ProductId,
+                    ProductName = item.ProductName
                 }).ToList()
             };
         }
+
+        //public static ShoppingCart ToEntity(this CreateShoppingCartCommand command)
+        //{
+        //    return new ShoppingCart
+        //    {
+        //        UserName = command.UserName,
+        //        Items = command.Items.Select(item => new ShoppingCartItem
+        //        {
+        //            ProductId = item.ProductId,
+        //            ProductName = item.ProductName,
+        //            Price = item.Price,
+        //            Quantity = item.Quantity,
+        //            ImageFile = item.ImageFile
+        //        }).ToList()
+        //    };
+        //}
     }
 }
