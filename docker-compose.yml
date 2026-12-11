@@ -7,6 +7,9 @@ services:
 
   discountdb:
     image: postgres:16
+
+  orderdb:
+    image: mcr.microsoft.com/mssql/server:2025-latest
       
   catalog:
     image: ${DOCKER_REGISTRY-}catalog
@@ -26,7 +29,15 @@ services:
       context: .
       dockerfile: Services/Discount/Discount.API/Dockerfile
 
+  ordering:
+    image: ${DOCKER_REGISTRY-}ordering
+    build:
+      context: .
+      dockerfile: Services/Ordering/Ordering.API/Dockerfile
+
 volumes:
   mongo_data:
   postgres_data:
+  orderdb-data:
+
 
